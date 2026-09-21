@@ -1,0 +1,18 @@
+SCOPE and REACH with almost-surely finite stopping times
+Copyright (c) 2026 Luke Solo, Matthew B. A. McDermott, William F. Parker,
+Bashar Ramadan, Michael C. Burkhart, Brett K. Beaulieu-Jones.
+
+This product includes supporting formalization code adapted from the Prove2Me
+mission "Formalized SCOPE and REACH estimators", submitted by Michael C. Burkhart,
+under the Apache License, Version 2.0. See PROVENANCE.md and
+reports/reference-sources.json for the source submission identifiers.
+
+The Lean and Mathlib dependencies retain their respective copyrights and licenses.
+
+scripts/formalization-v0.4.schema.json is from the mathlib-initiative/formalization.yaml
+project, distributed under Apache-2.0.
+https://github.com/mathlib-initiative/formalization.yaml
+
+scripts/landrun-wrapper.sh is from PalomarRegistry/PalomarTemplate, distributed
+under Apache-2.0. The verification workflow also follows that project's examples.
+https://github.com/PalomarRegistry/PalomarTemplate

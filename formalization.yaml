@@ -1,0 +1,172 @@
+# formalization.yaml v0.4 with Palomar structured-person ORCID support.
+# Validate with scripts/check-metadata.py
+version: "v0.4"
+project:
+  name: "SCOPE and REACH with almost-surely finite stopping times"
+  description: >-
+    SCOPE and REACH are integrable unbiased estimators of an outcome-before-stopping
+    probability for autoregressive models on countably infinite vocabularies.
+    REACH is the conditional expectation of a two-stage Monte Carlo estimator given
+    the outcome-free backbones. Its variance bound against ordinary Monte Carlo is
+    derived from that Rao–Blackwell identity and the law of total variance, for every
+    positive sample count. The development also proves the stopping-time property,
+    almost-sure finiteness, and the bridge between the two sampling experiments.
+  authors:
+    - Luke Solo
+    - name: Matthew B. A. McDermott
+      orcid: "0000-0001-6048-9707"
+    - name: William F. Parker
+      orcid: "0000-0002-6000-3153"
+    - name: Bashar Ramadan
+      orcid: "0000-0003-2102-0900"
+    - name: Michael C. Burkhart
+      orcid: "0000-0002-2772-5840"
+    - name: Brett K. Beaulieu-Jones
+      orcid: 0000-0002-6700-1468
+
+  responsible_maintainers:
+    - name: Michael C. Burkhart
+      orcid: "0000-0002-2772-5840"
+  license: Apache-2.0
+classification:
+  arxiv: [stat.ML, math.PR]
+  msc2020: [62F10, 65C05, 60G40]
+sources:
+  - title: "Efficient Generative Prediction for EHR Foundation Models: The SCOPE and REACH Estimators"
+    authors:
+      - Luke Solo
+      - Matthew B. A. McDermott
+      - William F. Parker
+      - Bashar Ramadan
+      - Michael C. Burkhart
+      - Brett K. Beaulieu-Jones
+    type: paper
+    id: "arXiv:2602.03730v2"
+    location: "https://arxiv.org/abs/2602.03730v2"
+    relationship: formalizes
+    note: >-
+      Sections 4.1, 4.3 and 4.4, and Appendices B, C and Q. The formalization
+      retains the actual first stopping-prefix time and the inclusive hazard limits.
+      It explicitly assumes no outcome/threshold ties almost surely and termination
+      of each required sampler. The stronger importance-sampling claim in Appendix R
+      and the empirical results are outside this submission.
+    author_endorsement: participated
+related_formalizations:
+  - id: "https://prove2.me/missions/Formalized_SCOPE_and_REACH_estimators"
+    relationship: adapts
+    note: >-
+      The countable stopped-path construction, supporting SCOPE and REACH proofs,
+      and conditional-expectation proof are adapted from M.C.B.'s
+      accepted public submissions. Source submission UUIDs and SHA-256 hashes are
+      recorded in PROVENANCE.md and reports/reference-sources.json. This repository
+      supplies the source locally, adds the prefix-filtration stopping-time proof,
+      an identical-distribution bridge, and a variance proof that invokes the
+      Rao–Blackwell theorem. It is not a wrapper importing a remote formalization.
+status:
+  scope: >-
+    Countably infinite vocabulary V (Countable V and Infinite V), arbitrary
+    full-history PMFs, and a first-prefix stopping rule with stop([]) false.
+    The path laws sum over all finite terminal lists. IsProbabilityMeasure for
+    each required law states that all probability mass terminates; no deterministic
+    length bound or finite expected length is assumed. Main results hold for every
+    positive finite sample count. SCOPE remains unclipped. The two-stage
+    conditional expectation retains the entire indexed outcome-free pool.
+    The strict event is T_O < T_E; T_O != T_E is assumed almost surely under the
+    original law. The one-sample original and two-stage indicators are proved
+    identically distributed. No empirical or general importance-sampling claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [astra]
+      framework: OpenAI Codex
+      tool_setup: >-
+        A single primary agent performed this development, without delegation or
+        external proof-generation services. Local Lean 4 and Mathlib checked the
+        proofs. Existing Prove2Me proof source was inspected and adapted, with its
+        provenance kept separate from the newly developed material.
+      cost:
+        wall_time: "One interactive development session on 2026-09-21"
+        spend_usd: "not tracked"
+        hardware: "Maintainer's local Apple M5 Macbook Pro"
+      prompting_notes: >-
+        Prepare a Palomar submission in namespace ScoRe over a countably infinite
+        vocabulary with almost-surely finite stopping times; prove SCOPE and REACH
+        unbiasedness, Rao–Blackwellization, and derive variance reduction from it.
+  spend_usd: "not tracked"
+  notes: >-
+    Astra is the model used for the current submission work. This is not a claim
+    that astra originally generated the reused Prove2Me supporting proofs; their
+    original generating model is not established by the retrieved source records.
+    The maintainer specified the objectives, confirmed the mathematical hypotheses,
+    and designated all paper authors as project authors. He personally reviewed the definitions and
+    theorem statements and confirmed human verification on 2026-09-21.
+fidelity:
+  divergences: >-
+    The vocabulary is explicitly countably infinite. Stopped timelines are represented
+    by finite lists of arbitrary length; normalization of their path laws encodes
+    almost-sure termination rather than construction of a measure on infinite
+    streams. T_E is the actual first stopping prefix, not reassigned to T_O + 1.
+    The no-tie and two-sampler normalization assumptions are explicit. The printed
+    inclusive SCOPE/REACH limits are retained on terminal paths. Rao–Blackwellization
+    is on the paper's two-stage experiment, connected to ordinary Monte Carlo in law
+    for one draw; independent averaging gives the all-sample-count variance bound.
+review:
+  status: author-verified
+  reviewers:
+    - Michael C. Burkhart
+  notes: >-
+    On 2026-09-21, M.C.B., a paper author and the responsible
+    maintainer, confirmed that he personally read the definitions and theorem
+    statements of this formalization. This records human author verification
+    of the formal statements. Astra compared them with the versioned paper and
+    the Prove2Me mission, compiled the Lean development, and checked proof axioms
+    and the requested dependency on Rao–Blackwellization. See reports/VERIFICATION.md
+    for exact completed and outstanding checks. Earlier mission audits are separate
+    from this review. Independent peer review and Palomar's own mechanical and
+    editorial verification remain pending.
+alignment:
+  namespace: ScoRe
+  statements:
+    - source: "Section 4.1; Appendix B"
+      lean: ScoRe.scope_unbiased
+      module: Solution
+      status: proved
+      note: "Integrability and unbiasedness for all positive independent sample counts."
+    - source: "Section 4.3; Appendix C"
+      lean: ScoRe.reach_unbiased
+      module: Solution
+      status: proved
+      note: "Expectation under the separately normalized outcome-avoiding path law."
+    - source: "Appendix Q"
+      lean: ScoRe.reach_raoBlackwell
+      module: Solution
+      status: proved
+      note: "Mathlib conditional expectation given the complete indexed backbone pool."
+    - source: "Section 4.4, equation (1)"
+      lean: ScoRe.reach_variance_le_monteCarlo
+      module: Solution
+      status: proved
+      note: "Square integrability and variance inequality derived using Rao–Blackwell."
+    - source: "Appendix C"
+      lean: ScoRe.equal_probabilities
+      module: Solution
+      status: proved
+      note: "Original and two-stage success events have equal probabilities."
+    - source: "Appendices C and Q"
+      lean: ScoRe.monteCarlo_one_identDistrib
+      module: Solution
+      status: proved
+      note: "The two one-sample Monte Carlo indicators have the same pushforward measure."
+    - source: "Formal stopping-time restriction requested for this development"
+      lean: ScoRe.T_E_stoppingTime
+      module: Solution
+      status: proved
+      note: "Mathlib IsStoppingTime for the natural prefix filtration."
+acknowledgements: >-
+  Lean, Mathlib and their contributors; the Prove2Me formalization by M.C.B.; 
+  the Palomar and Comparator projects. Project author designations follow
+  the maintainer's instructions. See PROVENANCE.md for the boundary between reused
+  proofs and work completed with astra in this session.

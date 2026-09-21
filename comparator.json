@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ScoRe.T_E_stoppingTime",
+    "ScoRe.T_E_finite_original",
+    "ScoRe.T_E_finite_avoiding",
+    "ScoRe.scope_unbiased",
+    "ScoRe.reach_unbiased",
+    "ScoRe.monteCarlo_unbiased",
+    "ScoRe.reach_raoBlackwell",
+    "ScoRe.equal_probabilities",
+    "ScoRe.monteCarlo_one_identDistrib",
+    "ScoRe.reach_variance_le_monteCarlo"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
